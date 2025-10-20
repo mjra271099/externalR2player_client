@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting...</title>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        //BISA 1 BISA LEBIH DARI 1 KALO CUMA 1 JANGAN PAKE KOMA KALO LEBIH DARI 1 PAKE KOMA KECUALI LINK YANG TERAKHIR
+        const links = [
+          "https://middayopened.com/c8b2ksra?key=3e1a4f5d54036260bcab25fd947bb828",
+          "https://middayopened.com/c8b2ksra?key=3e1a4f5d54036260bcab25fd947bb828",
+        ];
+
+        // Fix: Handle NaN case
+        let index = parseInt(localStorage.getItem("redirectIndex"), 10);
+        if (isNaN(index)) {
+          index = 0;
+        }
+
+        const target = links[index];
+
+        // Update index untuk next visit
+        localStorage.setItem("redirectIndex", (index + 1) % links.length);
+
+        // Redirect dengan error handling
+        if (target && target !== "undefined") {
+          window.location.replace(target);
+        } else {
+          // Fallback jika target invalid
+          window.location.replace(
+            "https://middayopened.com/c8b2ksra?key=3e1a4f5d54036260bcab25fd947bb828"
+          );
+        }
+      });
+    </script>
+
+    <noscript>
+      <meta
+        http-equiv="refresh"
+        content="0;url=https://middayopened.com/c8b2ksra?key=3e1a4f5d54036260bcab25fd947bb828"
+      />
+    </noscript>
+  </head>
+  <body>
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015"
+      integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ=="
+      data-cf-beacon='{"version":"2024.11.0","token":"f89c0440e63a4685bc77ef1c38be659f","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}'
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
